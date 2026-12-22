@@ -10,4 +10,4 @@ sk8r helps people and AI assistants pick up project work across sessions. Use 1.
 
 These guides were developed alongside `sk8r v0.1.0`. See the [verification notes](verification.md) and the [packaged reference for this release](https://github.com/code-kasha/sk8r/blob/v0.1.0/src/sk8r/docs/INDEX.md).
 
-[Licensing across releases](licensing.md)
+[Licensing across releases](licensing.md) · [Paired release checklist](releasing.md)
