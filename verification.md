@@ -2,6 +2,9 @@
 
 ## Release verification
 
+The quickstart and all seven core examples also passed on Windows with Python 3.14.5 against
+the [v0.1.1 release](https://github.com/code-kasha/sk8r/tree/v0.1.1) at `b2c64d7`.
+
 The [quickstart](getting-started.md) and all seven Python examples in the [core guide](code/core/index.md)
 passed on Windows with Python 3.14.5 against `sk8r v0.1.0` at `0102b08`.
 The core release suite passed 42 tests. The interactive workflows still need end-to-end verification.

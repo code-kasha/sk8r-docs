@@ -8,7 +8,7 @@ Use this checklist for each release until sk8r 2.0 has a dedicated directory in 
 4. Update both short homepages together. Show the current 2.0 foundation version and link to live 1.x. Pin public links to the code tag, including its packaged docs index and any linked decision records. Publish or resolve the code tag before publishing docs that link to it.
 5. Review the pair together. After publication, check that the tag resolves to the reviewed code commit, the public docs point to the same release, and links resolve. Record both published SHAs in the release issue.
 
-For the first release that includes the packaged licensing decision, add its tagged URL to [Licensing across sk8r releases](licensing.md).
+For implementation details, see the [packaged checklist for v0.1.1](https://github.com/code-kasha/sk8r/blob/v0.1.1/src/sk8r/docs/releasing.md).
 
 ## Verified baseline
 
