@@ -2,6 +2,9 @@
 
 ## Release verification
 
+The quickstart and all seven core examples passed on Windows with Python 3.14.5 against
+the [v0.2.0 release](https://github.com/code-kasha/sk8r/tree/v0.2.0) at `c09b10e`.
+
 The quickstart and all seven core examples also passed on Windows with Python 3.14.5 against
 the [v0.1.1 release](https://github.com/code-kasha/sk8r/tree/v0.1.1) at `b2c64d7`.
 
