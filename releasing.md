@@ -8,7 +8,7 @@ Use this checklist for each release until sk8r 2.0 has a dedicated directory in 
 4. Update both short homepages together. Show the current 2.0 foundation version and link to live 1.x. Pin public links to the code tag, including its packaged docs index and any linked decision records. Publish or resolve the code tag before publishing docs that link to it.
 5. Review the pair together. After publication, check that the tag resolves to the reviewed code commit, the public docs point to the same release, and links resolve. Record both published SHAs in the release issue.
 
-For implementation details, see the [packaged checklist for v0.1.1](https://github.com/code-kasha/sk8r/blob/v0.1.1/src/sk8r/docs/releasing.md).
+For implementation details, see the [packaged checklist for v0.2.0](https://github.com/code-kasha/sk8r/blob/v0.2.0/src/sk8r/docs/releasing.md).
 
 ## Verified baseline
 
@@ -17,10 +17,11 @@ pairs with public docs at [`3879ffe`](https://github.com/code-kasha/sk8r-docs/tr
 The core suite passed 42 tests, and eight Python examples passed on Windows with Python 3.14.5.
 [Verification notes](verification.md)
 
-## Proposed v0.2.0 scope
+## What shipped in v0.2.0
 
-- Exercise `EXTENSION_API_VERSION = 1` with a small external adapter fixture. Check registration, version handling, and fail-closed dispatch before guarded actions.
-- Pick boundary checks marked `[Untested]` in the packaged reference based on integration reports. Give each selected check a concrete regression case and update its evidence in the same code change.
-- Keep client prompts, events, and SDK dependencies in trucks. Publish concrete examples and compatibility claims once the corresponding code and checks land.
+- An external adapter test fixture exercises `EXTENSION_API_VERSION = 1`, including fail-closed dispatch before guarded actions. [Connection reference](https://github.com/code-kasha/sk8r/blob/v0.2.0/src/sk8r/docs/code/core/connection.md)
+- Undo regression tests cover fallback to the last-good history, receipt deduplication within a store, and dry-run ordering. [Undo reference](https://github.com/code-kasha/sk8r/blob/v0.2.0/src/sk8r/docs/code/core/undo.md)
+
+Client prompts, events, and SDK dependencies belong in trucks. The adapter fixture ships in the test suite.
 
 [Paired release and scope issue](https://github.com/code-kasha/sk8r/issues/7)
