@@ -1,12 +1,12 @@
 # Run your first safe write
 
-You’ll save a museum itinerary, update it, and see what happens when a second editor tries to save an older version. The example uses a temporary folder and the `sk8r v0.2.0` Python library.
+You’ll save a museum itinerary, update it, and see what happens when a second editor tries to save an older version. The example uses a temporary folder and the `sk8r v0.3.0` Python library.
 
 With Git and Python 3.11 or newer, run these commands in PowerShell from a folder where you want the source checkout:
 
 ```powershell
-git clone --branch v0.2.0 https://github.com/code-kasha/sk8r.git sk8r-v0.2.0
-Set-Location sk8r-v0.2.0
+git clone --branch v0.3.0 https://github.com/code-kasha/sk8r.git sk8r-v0.3.0
+Set-Location sk8r-v0.3.0
 $env:PYTHONPATH = "$PWD/src"
 ```
 
@@ -42,4 +42,4 @@ with TemporaryDirectory() as temporary:
 
 Both edits used the Saturday snapshot. The Sunday edit succeeded and saved a backup. The Monday edit encountered the newer file, so the writer stopped. A caller handling this error should read the current file and reconsider the proposed change before retrying.
 
-Continue with [the core guide](code/core/index.md) for undo, project records, local Git, and extensions.
+Continue with [the CLI guide](using/cli.md) or [the core guide](code/core/index.md) for setup, undo, project records, local Git, and extensions.
