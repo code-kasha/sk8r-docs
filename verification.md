@@ -2,6 +2,10 @@
 
 ## Release verification
 
+The quickstart, the [CLI walkthrough](using/cli.md), and all seven core examples passed on Windows with
+Python 3.14.5 against the [v0.3.0 release](https://github.com/code-kasha/sk8r/tree/v0.3.0) at `c547b4a`
+(49/49 tests passed across Python 3.11–3.13 CI with `ruff`, `pyright`, and wheel build green).
+
 The quickstart and all seven core examples passed on Windows with Python 3.14.5 against
 the [v0.2.0 release](https://github.com/code-kasha/sk8r/tree/v0.2.0) at `c09b10e`.
 
