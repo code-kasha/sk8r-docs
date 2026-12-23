@@ -1,6 +1,6 @@
 # Set up a project and choose what to share
 
-*The [Python setup example](../code/core/index.md#setup) and [CLI setup commands](cli.md) run on `v0.3.0`.
+*The [Python setup example](../code/core/index.md#setup) and [CLI setup commands](cli.md) run on `v0.4.0`.
 The interactive workflows below are planned and still need end-to-end checks.*
 
 Start in a throwaway folder called `day-trip`. Use this request with the AI helping you set up sk8r.

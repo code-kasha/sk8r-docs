@@ -8,18 +8,19 @@ Use this checklist for each release until sk8r 2.0 has a dedicated directory in 
 4. Update both short homepages together. Show the current 2.0 foundation version and link to live 1.x. Pin public links to the code tag, including its packaged docs index and any linked decision records. Publish or resolve the code tag before publishing docs that link to it.
 5. Review the pair together. After publication, check that the tag resolves to the reviewed code commit, the public docs point to the same release, and links resolve. Record both published SHAs in the release issue.
 
-For implementation details, see the [packaged checklist for v0.3.0](https://github.com/code-kasha/sk8r/blob/v0.3.0/src/sk8r/docs/releasing.md).
+For implementation details, see the [packaged checklist for v0.4.0](https://github.com/code-kasha/sk8r/blob/v0.4.0/src/sk8r/docs/releasing.md).
 
 ## Verified baseline
 
-The `v0.2.0` code release at [`c09b10e`](https://github.com/code-kasha/sk8r/tree/v0.2.0)
-pairs with public docs at [`fb03e7c`](https://github.com/code-kasha/sk8r-docs/tree/fb03e7c15cb709c9e530e17d70161ed099632843).
-The core suite passed 44 tests across Python 3.11–3.13 CI, and eight Python examples passed on Windows with Python 3.14.5.
+The `v0.3.0` code release at [`c547b4a`](https://github.com/code-kasha/sk8r/tree/v0.3.0)
+pairs with public docs at [`3bd2ec7`](https://github.com/code-kasha/sk8r-docs/tree/3bd2ec75ed9834ff229f70a4c2699cfe4df2197b).
 [Verification notes](verification.md)
 
-## What shipped in v0.3.0
+## What shipped in v0.3.1 and v0.4.0
 
-- A zero-dependency stdlib CLI (`sk8r.cli`, `[project.scripts] sk8r = "sk8r.cli:main"`, and `python -m sk8r`) wrapping `Project` and `sk8r.docs`, leaving `sk8r.core` untouched. [CLI reference](https://github.com/code-kasha/sk8r/blob/v0.3.0/src/sk8r/docs/code/cli.md)
-- Read/check commands (`setup plan/check`, `doctor`, `status`, `docs list/read`) and guarded mutating workflows (`setup apply`, `pulse read/set`, `log read/append`, `undo list/preview/restore`) with fail-closed `--yes` / `--dry-run`, `allow_abbrev=False`, preview-to-apply `plan_digest` pinning, `--project` directory validation, `--local` undo isolation, sanitized terminal text, pure-ASCII JSON, and deterministic exit codes (`0`/`1`/`2`).
+- **Safe local commits & opt-in extensions (`v0.3.1`, `#21`, `#22`):** `sk8r commit` over `CoreGit` and explicit opt-in `--ext` / `sk8r ext list|run` via `CoreConnection`.
+- **Core safety hardening (`#27`):** undo preflight + honest committed-state errors and recovery markers, centralized private-state symlink/reparse validation, lock metadata/diagnostics, and an acyclic `sk8r.core`.
+- **First Bucket 2 AI-client truck (`#28`, `#29`):** `sk8r.trucks.agy` (`--ext agy`) with native `.agents/plugins/sk8r/` plugin, fail-closed `PreToolUse` guard, read-only `SessionStart` summary, and dedicated `sk8r-agy-hook` console script. [Antigravity truck reference](https://github.com/code-kasha/sk8r/blob/v0.4.0/src/sk8r/docs/code/trucks/agy.md) · [Antigravity guide](https://github.com/code-kasha/sk8r/blob/v0.4.0/src/sk8r/docs/using/antigravity.md)
+- **Hardening & Windows CI (`#29`–`#33`):** Markdown handoff/Pulse/Doctor/Setup fixes, Windows Python 3.12 CI coverage with 8.3 short-path handling, and updated recovery/Doctor docs.
 
-[CLI shell issue (#16)](https://github.com/code-kasha/sk8r/issues/16) · [CLI mutating workflows issue (#17)](https://github.com/code-kasha/sk8r/issues/17) · [CLI PR (#18)](https://github.com/code-kasha/sk8r/pull/18) · [Release PR (#19)](https://github.com/code-kasha/sk8r/pull/19)
+[Core hardening (#27)](https://github.com/code-kasha/sk8r/pull/27) · [Antigravity truck (#28)](https://github.com/code-kasha/sk8r/pull/28) · [Windows CI & review fixes (#31)](https://github.com/code-kasha/sk8r/pull/31) · [Release PR (#33)](https://github.com/code-kasha/sk8r/pull/33)
