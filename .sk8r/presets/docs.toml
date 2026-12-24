@@ -1,0 +1,67 @@
+# A Starlight documentation site: Markdown in, website out.
+preset_version = 1
+
+[preset]
+name = "docs"
+description = "Starlight documentation site (Astro): live preview, or build and look at the result."
+tags = ["docs", "node", "astro", "starlight"]
+maintainers = ["sk8r"]
+detect = ["{dir}/package.json", "{dir}/astro.config.*"]
+
+[preset.written_for]
+node = "26"
+astro = "7.3"
+starlight = "0.43"
+pnpm = "12"
+
+[params.dir]
+kind = "path"
+default = "."
+description = "Folder that holds the site's package.json"
+
+[params.node]
+infer = [{ choice = "pnpm", exists = ["{dir}/pnpm-lock.yaml"] }, { choice = "yarn", exists = ["{dir}/yarn.lock"] }, { choice = "npm", exists = ["{dir}/package-lock.json"] }]
+kind = "prefix"
+default = "pnpm"
+description = "Package manager that runs the scripts from package.json"
+choices = { pnpm = ["pnpm"], npm = ["npm", "run"], yarn = ["yarn"] }
+
+[run.docs]
+description = "Documentation site with live preview"
+requires = ["{dir}/package.json"]
+hint = "The Starlight site isn't here yet. This profile looks for package.json in the folder `{dir}`."
+
+[[run.docs.tabs]]
+title = "site"
+check_url = "http://localhost:4321/"
+dir = "{dir}"
+commands = [["{node}", "dev"]]
+
+[run.docs.variants.prod]
+description = "Build the site, then serve the result"
+
+[run.docs.variants.prod.replace]
+site = [["{node}", "build"], ["{node}", "preview"]]
+
+[[run.docs.setup]]
+when = { node = "pnpm" }
+description = "Node dependencies"
+dir = "{dir}"
+commands = [["pnpm", "install"]]
+ready = ["{dir}/node_modules"]
+inputs = ["{dir}/pnpm-lock.yaml"]
+
+[[run.docs.setup]]
+when = { node = "npm" }
+description = "Node dependencies"
+dir = "{dir}"
+commands = [["npm", "install"]]
+ready = ["{dir}/node_modules"]
+inputs = ["{dir}/package-lock.json"]
+
+[[run.docs.setup]]
+when = { node = "yarn" }
+description = "Node dependencies"
+dir = "{dir}"
+commands = [["yarn", "install"]]
+inputs = ["{dir}/yarn.lock"]
