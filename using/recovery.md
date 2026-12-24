@@ -1,6 +1,6 @@
 # Save a change and undo it safely
 
-*The Python saving and undo examples and [CLI undo commands](cli.md) run on `v0.4.0`. See the [verification notes](../verification.md).*
+*The Python saving and undo examples and [CLI undo commands](cli.md) run on `v0.4.1`. See the [verification notes](../verification.md).*
 
 If an undo entry lacks a required checksum, sk8r reports damaged history and skips that file,
 including earlier changes to it. Other files can still be restored. If you save during a restore,
@@ -58,8 +58,9 @@ an append in that case could add the same text twice.
    blocks undo across the affected path. If sk8r could not save a marker, use the original
    error to identify the change.
 3. Resolve the discrepancy using the current file, any verified backup, and the changes you
-   intend to keep. Clear a marker only after verifying the affected file and saving any evidence
-   you need, then review a fresh `sk8r undo preview` before restoring anything.
+   intend to keep. After verifying the affected file and saving any evidence you need, preview
+   the unresolved markers with `sk8r undo resolve --dry-run`. Clear a verified marker with
+   `sk8r undo resolve --id <record_id> --yes`, then review a fresh `sk8r undo preview` before restoring anything.
 
 ## If your project contains photos or documents
 

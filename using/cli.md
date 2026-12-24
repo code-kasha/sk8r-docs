@@ -1,12 +1,12 @@
 # Use the sk8r CLI
 
-*These examples target the `sk8r v0.4.0` stdlib CLI (`sk8r` when installed, or `python -m sk8r` from source).*
+*These examples target the `sk8r v0.4.1` stdlib CLI (`sk8r` when installed, or `python -m sk8r` from source).*
 
 `sk8r.cli` wraps `sk8r.core.project.Project` and `sk8r.docs` with zero third-party runtime dependencies.
 Every mutating command is non-interactive and fail-closed: preview first, then confirm explicitly with `--yes`
 (and optionally pin the exact reviewed plan with `--expect-digest`).
 
-Follow the [quickstart](../getting-started.md) to check out `v0.4.0` and set `$env:PYTHONPATH = "$PWD/src"`
+Follow the [quickstart](../getting-started.md) to check out `v0.4.1` and set `$env:PYTHONPATH = "$PWD/src"`
 (or install the wheel so `sk8r` is on `PATH`).
 
 ## Preview, apply, update, and undo in a temporary folder
@@ -88,14 +88,15 @@ with TemporaryDirectory() as folder:
 | `python -m sk8r setup plan\|check\|apply` | Preview setup, check drift (exit `1` if pending or failed), or apply (`--yes` / `--dry-run`, optional `--expect-digest`) |
 | `python -m sk8r doctor [--quick]` | Read-only health checks; exits `1` when broken findings exist |
 | `python -m sk8r status [--workspace]` | Git worktree root, branch, HEAD, and status counts (or workspace-wide read-only status) |
-| `python -m sk8r commit` | Safe local-only Git commit via `CoreGit` (`--yes` / `--dry-run`) |
+| `python -m sk8r commit` | Safe local-only Git commit via `CoreGit` (`--yes` / `--dry-run`). It refuses files that sk8r treats as private |
 | `python -m sk8r guard check` | Validate committed agreement and write-guard policy |
-| `python -m sk8r handoff write\|list\|read\|close` | Create, inspect, and close Markdown session handoffs |
+| `python -m sk8r handoff write\|latest\|list\|read\|close` | Create, inspect, and close Markdown session handoffs |
 | `python -m sk8r docs list\|read <topic>` | Browse packaged offline documentation from any directory |
 | `python -m sk8r pulse read\|set` | Read or update `TODO.md` Pulse (`--in-progress`, `--next`, `--clear-*`) |
 | `python -m sk8r log read\|append` | Read tail (`--limit >= 1`) or append a decision to `log.md` |
 | `python -m sk8r undo list\|preview\|restore` | Inspect history, preview, or restore (`--yes` / `--dry-run`, optional `--expect-digest`; blocked in `--local` mode) |
-| `python -m sk8r --ext <name> ext list\|run` | Load an opt-in extension (such as `--ext agy`) and list or run its commands |
+| `python -m sk8r undo resolve` | Clear recovery markers after you checked the files they name (`--id` or `--all`, with `--yes` / `--dry-run`) |
+| `python -m sk8r --ext <name> ext list\|run` | Load an opt-in extension (`claude`, `codex`, `agy` or `opencode`) and list or run its commands |
 
 Global flags (`--project`, `--state-dir`, `--local`, `--json`) can appear before, between, or after subcommands.
 
@@ -107,4 +108,4 @@ Global flags (`--project`, `--state-dir`, `--local`, `--json`) can appear before
 - **Local-mode isolation:** `--local` keeps project files untouched and refuses `undo restore` (`UnsafePathError`).
 - **Deterministic exit codes:** `0` for success (including intentional partial undo restores where hand-edited files are left untouched), `1` for domain/health/setup-failure/I/O errors, and `2` for CLI usage errors or missing `--yes` confirmation.
 
-For full implementation details, symbol map, and design decisions, see the [packaged CLI reference for v0.4.0](https://github.com/code-kasha/sk8r/blob/v0.4.0/src/sk8r/docs/code/cli.md).
+For full implementation details, symbol map, and design decisions, see the [packaged CLI reference for v0.4.1](https://github.com/code-kasha/sk8r/blob/v0.4.1/src/sk8r/docs/code/cli.md).
