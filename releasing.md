@@ -8,14 +8,23 @@ Use this checklist for each release until sk8r 2.0 has a dedicated directory in 
 4. Update both short homepages together. Show the current 2.0 foundation version and link to live 1.x. Pin public links to the code tag, including its packaged docs index and any linked decision records. Publish or resolve the code tag before publishing docs that link to it.
 5. Review the pair together. After publication, check that the tag resolves to the reviewed code commit, the public docs point to the same release, and links resolve. Record both published SHAs in the release issue.
 
-For implementation details, see the [packaged checklist for v0.4.1](https://github.com/code-kasha/sk8r/blob/v0.4.1/src/sk8r/docs/releasing.md).
+For implementation details, see the [packaged checklist for v0.5.0](https://github.com/code-kasha/sk8r/blob/v0.5.0/src/sk8r/docs/releasing.md).
 
 ## Verified baseline
 
-The `v0.4.1` code release at [`e561e5e`](https://github.com/code-kasha/sk8r/tree/v0.4.1) pairs with the docs commit that adds this line.
+The `v0.5.0` code release at [`a764738`](https://github.com/code-kasha/sk8r/tree/v0.5.0) pairs with the docs commit that adds this line.
+The `v0.4.1` code release at [`e561e5e`](https://github.com/code-kasha/sk8r/tree/v0.4.1)
+pairs with public docs at [`22090cc`](https://github.com/code-kasha/sk8r-docs/tree/22090cc).
 The `v0.4.0` code release at [`6531897`](https://github.com/code-kasha/sk8r/tree/v0.4.0)
 pairs with public docs at [`26898e6`](https://github.com/code-kasha/sk8r-docs/tree/26898e6).
 [Verification notes](verification.md)
+
+## What shipped in v0.5.0
+
+- **Guard for commands in Claude Code:** delete and move commands are checked before they run, and Claude is told when a command changes the project's rules. Run setup for Claude Code again to get it. [Claude Code guide](https://github.com/code-kasha/sk8r/blob/v0.5.0/src/sk8r/docs/using/claude.md)
+- **Guard files:** all four AI tools protect the guard files of every tool. You change those files yourself.
+- **Undo:** works after Git changes line endings, and keeps older steps when part of its history is damaged. [Recovery guide](https://github.com/code-kasha/sk8r/blob/v0.5.0/src/sk8r/docs/using/recovery.md)
+- **Doctor and log:** a `TODO.md` that isn't UTF-8 is named as such, and log entries with several lines keep their words apart.
 
 ## What shipped in v0.4.1
 

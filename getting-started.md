@@ -1,12 +1,12 @@
 # Run your first safe write
 
-You’ll save a museum itinerary, update it, and see what happens when a second editor tries to save an older version. The example uses a temporary folder and the `sk8r v0.4.1` Python library.
+You’ll save a museum itinerary, update it, and see what happens when a second editor tries to save an older version. The example uses a temporary folder and the `sk8r v0.5.0` Python library.
 
 With Git and Python 3.11 or newer, run these commands in PowerShell from a folder where you want the source checkout:
 
 ```powershell
-git clone --branch v0.4.1 https://github.com/code-kasha/sk8r.git sk8r-v0.4.1
-Set-Location sk8r-v0.4.1
+git clone --branch v0.5.0 https://github.com/code-kasha/sk8r.git sk8r-v0.5.0
+Set-Location sk8r-v0.5.0
 $env:PYTHONPATH = "$PWD/src"
 ```
 
