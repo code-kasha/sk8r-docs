@@ -1,6 +1,6 @@
 # Carry a decision into the next chat
 
-*The [Python records example](../code/core/index.md#records) and [CLI Pulse/log commands](cli.md) run on `v0.4.0`. The planned fresh-chat exercise still needs a live run.*
+*The [Python records example](../code/core/index.md#records) and [CLI Pulse/log commands](cli.md) run on `v0.4.1`. The planned fresh-chat exercise still needs a live run.*
 
 Imagine you planned a museum visit for Saturday. The museum is closed that day, so you move the trip to Sunday.
 You haven't checked the trains yet. A new chat should know all three facts without reading the old conversation.

@@ -8,13 +8,21 @@ Use this checklist for each release until sk8r 2.0 has a dedicated directory in 
 4. Update both short homepages together. Show the current 2.0 foundation version and link to live 1.x. Pin public links to the code tag, including its packaged docs index and any linked decision records. Publish or resolve the code tag before publishing docs that link to it.
 5. Review the pair together. After publication, check that the tag resolves to the reviewed code commit, the public docs point to the same release, and links resolve. Record both published SHAs in the release issue.
 
-For implementation details, see the [packaged checklist for v0.4.0](https://github.com/code-kasha/sk8r/blob/v0.4.0/src/sk8r/docs/releasing.md).
+For implementation details, see the [packaged checklist for v0.4.1](https://github.com/code-kasha/sk8r/blob/v0.4.1/src/sk8r/docs/releasing.md).
 
 ## Verified baseline
 
-The `v0.3.0` code release at [`c547b4a`](https://github.com/code-kasha/sk8r/tree/v0.3.0)
-pairs with public docs at [`3bd2ec7`](https://github.com/code-kasha/sk8r-docs/tree/3bd2ec75ed9834ff229f70a4c2699cfe4df2197b).
+The `v0.4.1` code release at [`e561e5e`](https://github.com/code-kasha/sk8r/tree/v0.4.1) pairs with the docs commit that adds this line.
+The `v0.4.0` code release at [`6531897`](https://github.com/code-kasha/sk8r/tree/v0.4.0)
+pairs with public docs at [`26898e6`](https://github.com/code-kasha/sk8r-docs/tree/26898e6).
 [Verification notes](verification.md)
+
+## What shipped in v0.4.1
+
+- **Security fix (`#40`):** sk8r starts only programs that are installed outside the project. Update from `v0.4.0` or older. [Release notes](https://github.com/code-kasha/sk8r/releases/tag/v0.4.1)
+- **Trucks (`#35`, `#36`, `#39`):** Claude Code, Codex and OpenCode, opt-in like Antigravity. [Claude Code](https://github.com/code-kasha/sk8r/blob/v0.4.1/src/sk8r/docs/using/claude.md) · [Codex](https://github.com/code-kasha/sk8r/blob/v0.4.1/src/sk8r/docs/using/codex.md) · [OpenCode](https://github.com/code-kasha/sk8r/blob/v0.4.1/src/sk8r/docs/using/opencode.md)
+- **Private files (`#37`):** Git ignores handoffs by default, `sk8r commit` refuses private files, and Doctor reports more of them. [Privacy guide](https://github.com/code-kasha/sk8r/blob/v0.4.1/src/sk8r/docs/using/privacy.md)
+- **Locks and undo (`#34`):** a crashed command no longer leaves the project locked, and `sk8r undo resolve` clears recovery markers you have checked.
 
 ## What shipped in v0.3.1 and v0.4.0
 
