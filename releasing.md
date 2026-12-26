@@ -8,16 +8,26 @@ Use this checklist for each release until sk8r 2.0 has a dedicated directory in 
 4. Update both short homepages together. Show the current 2.0 foundation version and link to live 1.x. Pin public links to the code tag, including its packaged docs index and any linked decision records. Publish or resolve the code tag before publishing docs that link to it.
 5. Review the pair together. After publication, check that the tag resolves to the reviewed code commit, the public docs point to the same release, and links resolve. Record both published SHAs in the release issue.
 
-For implementation details, see the [packaged checklist for v0.5.0](https://github.com/code-kasha/sk8r/blob/v0.5.0/src/sk8r/docs/releasing.md).
+For implementation details, see the [packaged checklist for v0.6.0](https://github.com/code-kasha/sk8r/blob/v0.6.0/src/sk8r/docs/releasing.md).
 
 ## Verified baseline
 
-The `v0.5.0` code release at [`a764738`](https://github.com/code-kasha/sk8r/tree/v0.5.0) pairs with the docs commit that adds this line.
+The `v0.6.0` code release at [`73051e6`](https://github.com/code-kasha/sk8r/tree/v0.6.0) pairs with the docs commit that adds this line.
+The `v0.5.0` code release at [`a764738`](https://github.com/code-kasha/sk8r/tree/v0.5.0)
+pairs with public docs at [`d13e09d`](https://github.com/code-kasha/sk8r-docs/tree/d13e09d).
 The `v0.4.1` code release at [`e561e5e`](https://github.com/code-kasha/sk8r/tree/v0.4.1)
 pairs with public docs at [`22090cc`](https://github.com/code-kasha/sk8r-docs/tree/22090cc).
 The `v0.4.0` code release at [`6531897`](https://github.com/code-kasha/sk8r/tree/v0.4.0)
 pairs with public docs at [`26898e6`](https://github.com/code-kasha/sk8r-docs/tree/26898e6).
 [Verification notes](verification.md)
+
+## What shipped in v0.6.0
+
+- **Security fixes:** please update from `v0.5.0`. [Release notes](https://github.com/code-kasha/sk8r/releases/tag/v0.6.0)
+- **One guard for all four AI tools:** file edits, and delete and move commands, are checked the same way in Claude Code, Codex, Antigravity and OpenCode. Run setup again for Codex, Antigravity and OpenCode. In Codex, trust the changed hooks afterwards. [Codex](https://github.com/code-kasha/sk8r/blob/v0.6.0/src/sk8r/docs/using/codex.md) · [Antigravity](https://github.com/code-kasha/sk8r/blob/v0.6.0/src/sk8r/docs/using/antigravity.md) · [OpenCode](https://github.com/code-kasha/sk8r/blob/v0.6.0/src/sk8r/docs/using/opencode.md)
+- **Antigravity's name:** use `--ext antigravity` instead of `--ext agy`.
+- **Your own truck:** a blueprint for connecting another AI tool. [Guide](https://github.com/code-kasha/sk8r/blob/v0.6.0/src/sk8r/docs/using/new-truck.md)
+- **Setup and Doctor** say what the guard checks, what it doesn't, and what stays your responsibility.
 
 ## What shipped in v0.5.0
 

@@ -1,6 +1,6 @@
 # Save a change and undo it safely
 
-*The Python saving and undo examples and [CLI undo commands](cli.md) run on `v0.5.0`. See the [verification notes](../verification.md).*
+*The Python saving and undo examples and [CLI undo commands](cli.md) run on `v0.6.0`. See the [verification notes](../verification.md).*
 
 If an undo entry lacks a required checksum, sk8r reports damaged history and skips that file,
 including earlier changes to it. Other files can still be restored. If you save during a restore,
