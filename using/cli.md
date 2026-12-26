@@ -1,12 +1,12 @@
 # Use the sk8r CLI
 
-*These examples target the `sk8r v0.6.0` stdlib CLI (`sk8r` when installed, or `python -m sk8r` from source).*
+*These examples target the `sk8r v0.7.0` stdlib CLI (`sk8r` when installed, or `python -m sk8r` from source).*
 
 `sk8r.cli` wraps `sk8r.core.project.Project` and `sk8r.docs` with zero third-party runtime dependencies.
 Every mutating command is non-interactive and fail-closed: preview first, then confirm explicitly with `--yes`
 (and optionally pin the exact reviewed plan with `--expect-digest`).
 
-Follow the [quickstart](../getting-started.md) to check out `v0.6.0` and set `$env:PYTHONPATH = "$PWD/src"`
+Follow the [quickstart](../getting-started.md) to check out `v0.7.0` and set `$env:PYTHONPATH = "$PWD/src"`
 (or install the wheel so `sk8r` is on `PATH`).
 
 ## Preview, apply, update, and undo in a temporary folder
@@ -108,4 +108,4 @@ Global flags (`--project`, `--state-dir`, `--local`, `--json`) can appear before
 - **Local-mode isolation:** `--local` keeps project files untouched and refuses `undo restore` (`UnsafePathError`).
 - **Deterministic exit codes:** `0` for success (including intentional partial undo restores where hand-edited files are left untouched), `1` for domain/health/setup-failure/I/O errors, and `2` for CLI usage errors or missing `--yes` confirmation.
 
-For full implementation details, symbol map, and design decisions, see the [packaged CLI reference for v0.6.0](https://github.com/code-kasha/sk8r/blob/v0.6.0/src/sk8r/docs/code/cli.md).
+For full implementation details, symbol map, and design decisions, see the [packaged CLI reference for v0.7.0](https://github.com/code-kasha/sk8r/blob/v0.7.0/src/sk8r/docs/code/cli.md).
