@@ -1,6 +1,6 @@
 # Build with the sk8r core
 
-*These examples target the `sk8r v0.5.0` Python API.*
+*These examples target the `sk8r v0.6.0` Python API.*
 
 If you are building a checklist package, let the core handle saving, settings and setup. Your package
 decides what counts as a finished task. A truck handles events from a particular AI tool. Neither the
