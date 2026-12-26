@@ -1,6 +1,6 @@
 # Set up a project and choose what to share
 
-*The [Python setup example](../code/core/index.md#setup) and [CLI setup commands](cli.md) run on `v0.6.0`.
+*The [Python setup example](../code/core/index.md#setup) and [CLI setup commands](cli.md) run on `v0.7.0`.
 The interactive workflows below are planned and still need end-to-end checks.*
 
 Start in a throwaway folder called `day-trip`. Use this request with the AI helping you set up sk8r.
@@ -44,7 +44,7 @@ list before relying on that protection. The current core example does not config
 Other working copies may share the list.
 
 Git ignores handoffs unless the project shares them, `sk8r commit` refuses private files, and Doctor
-reports the ones it finds. See the [privacy guide](https://github.com/code-kasha/sk8r/blob/v0.6.0/src/sk8r/docs/using/privacy.md).
+reports the ones it finds. See the [privacy guide](https://github.com/code-kasha/sk8r/blob/v0.7.0/src/sk8r/docs/using/privacy.md).
 
 Excluding a file does not remove it from a commit. Check staged files before committing and outgoing commits
 before pushing. A note added in one commit and removed in the next is still in the first commit.

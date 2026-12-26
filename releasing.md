@@ -8,11 +8,13 @@ Use this checklist for each release until sk8r 2.0 has a dedicated directory in 
 4. Update both short homepages together. Show the current 2.0 foundation version and link to live 1.x. Pin public links to the code tag, including its packaged docs index and any linked decision records. Publish or resolve the code tag before publishing docs that link to it.
 5. Review the pair together. After publication, check that the tag resolves to the reviewed code commit, the public docs point to the same release, and links resolve. Record both published SHAs in the release issue.
 
-For implementation details, see the [packaged checklist for v0.6.0](https://github.com/code-kasha/sk8r/blob/v0.6.0/src/sk8r/docs/releasing.md).
+For implementation details, see the [packaged checklist for v0.7.0](https://github.com/code-kasha/sk8r/blob/v0.7.0/src/sk8r/docs/releasing.md).
 
 ## Verified baseline
 
-The `v0.6.0` code release at [`73051e6`](https://github.com/code-kasha/sk8r/tree/v0.6.0) pairs with the docs commit that adds this line.
+The `v0.7.0` code release at [`4edbecf`](https://github.com/code-kasha/sk8r/tree/v0.7.0) pairs with the docs commit that adds this line.
+The `v0.6.0` code release at [`73051e6`](https://github.com/code-kasha/sk8r/tree/v0.6.0)
+pairs with public docs at [`3e5e1cf`](https://github.com/code-kasha/sk8r-docs/tree/3e5e1cf).
 The `v0.5.0` code release at [`a764738`](https://github.com/code-kasha/sk8r/tree/v0.5.0)
 pairs with public docs at [`d13e09d`](https://github.com/code-kasha/sk8r-docs/tree/d13e09d).
 The `v0.4.1` code release at [`e561e5e`](https://github.com/code-kasha/sk8r/tree/v0.4.1)
@@ -20,6 +22,14 @@ pairs with public docs at [`22090cc`](https://github.com/code-kasha/sk8r-docs/tr
 The `v0.4.0` code release at [`6531897`](https://github.com/code-kasha/sk8r/tree/v0.4.0)
 pairs with public docs at [`26898e6`](https://github.com/code-kasha/sk8r-docs/tree/26898e6).
 [Verification notes](verification.md)
+
+## What shipped in v0.7.0
+
+- **A security fix for Claude Code:** it now asks sk8r about delete and move commands behind `sudo`, `env`, `exec`, `xargs` with options, `rg --pre` and `start`. Run setup again. [Release notes](https://github.com/code-kasha/sk8r/releases/tag/v0.7.0) · [Claude Code](https://github.com/code-kasha/sk8r/blob/v0.7.0/src/sk8r/docs/using/claude.md)
+- **Git commands:** `git rm`, `git mv` and `git worktree remove` are stopped when they hit your rules, guard files or project. For OpenCode, run setup again. [OpenCode](https://github.com/code-kasha/sk8r/blob/v0.7.0/src/sk8r/docs/using/opencode.md)
+- **Your choice, and why:** unsaved work, saved Git settings and nicknames stay yours to manage. Every guide says so.
+- **Antigravity:** plugins from 0.4.0 to 0.5.0 guard your file edits again after an update. [Antigravity](https://github.com/code-kasha/sk8r/blob/v0.7.0/src/sk8r/docs/using/antigravity.md)
+- **Fewer false alarms** for text in `sed`, `awk`, `pytest -k`, `gh pr` and `gh issue`.
 
 ## What shipped in v0.6.0
 
